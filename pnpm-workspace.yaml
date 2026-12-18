@@ -1,0 +1,7 @@
+# Native packages that are allowed to run their install scripts.
+allowBuilds:
+  '@livekit/local-inference': true
+  esbuild: true
+  onnxruntime-node: true
+  protobufjs: true
+  sharp: true

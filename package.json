@@ -1,0 +1,47 @@
+{
+  "name": "jarvis",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Jarvis with a phone number: one Mastra agent you can text on iMessage and call, with one shared memory.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "mastra dev",
+    "build": "mastra build",
+    "start": "mastra start",
+    "voice": "VOICE_WORKER=1 tsx --env-file=.env src/mastra/voice-worker.ts dev",
+    "voice:start": "VOICE_WORKER=1 tsx src/mastra/voice-worker.ts start",
+    "voice:setup": "VOICE_WORKER=1 tsx --env-file=.env src/mastra/voice-worker.ts download-files",
+    "livekit:setup": "tsx --env-file=.env scripts/livekit-setup.ts",
+    "scene": "tsx --env-file=.env scripts/scene.ts",
+    "scene:cloud": "railway ssh -- pnpm exec tsx scripts/scene.ts",
+    "composio:connect": "tsx --env-file=.env scripts/composio-connect.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@composio/core": "^0.34.0",
+    "@composio/mastra": "^0.11.0",
+    "@livekit/agents": "^1.12.0",
+    "@livekit/agents-plugin-livekit": "^1.12.0",
+    "@livekit/agents-plugin-silero": "^1.12.0",
+    "@livekit/protocol": "1.56.0",
+    "@mastra/client-js": "^1.65.0",
+    "@mastra/core": "^1.89.0",
+    "@mastra/libsql": "^1.34.0",
+    "@mastra/livekit": "^0.5.4",
+    "@mastra/memory": "^1.44.0",
+    "@photon-ai/chat-adapter": "^0.5.0",
+    "chat": "^4.47.0",
+    "livekit-server-sdk": "^2.20.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "mastra": "^1.43.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
